@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.3](https://github.com/contextbridge/planbridge/compare/v0.11.2...v0.11.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** bump Node.js to 24.24.0 for the December 2026 security releases ([#378](https://github.com/contextbridge/planbridge/issues/378)) ([ebf3a22](https://github.com/contextbridge/planbridge/commit/ebf3a22655591182f5b4b1d72b4a4e971eb645ee))
+
 ## [0.11.2](https://github.com/contextbridge/planbridge/compare/v0.11.1...v0.11.2) (2026-10-06)
 
 
