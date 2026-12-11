@@ -1,14 +1,10 @@
-import { FakeFrontendBrowser } from '@contextbridge/context/testHelpers';
 import { buildInfo as buildInfoFactory } from '@contextbridge/context/testFactories';
+import { FakeFrontendBrowser } from '@contextbridge/context/testHelpers';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import userEvent from '@testing-library/user-event';
-import { screen, within } from '@testing-library/react';
-import { withAppContext } from './testHelpers/appContextDecorator.tsx';
-import { App } from './App.tsx';
-import { annotationDraftCommentComposerTestIds } from './AnnotationDraftCommentComposer.tsx';
+import { screen, userEvent, waitFor, within } from 'storybook/test';
 import { annotatedMarkdownTestIds } from './AnnotatedMarkdown.tsx';
-import { submitBarTestIds } from './SubmitBar.tsx';
-import { DemoStage } from './demo/DemoStage.tsx';
+import { annotationDraftCommentComposerTestIds } from './AnnotationDraftCommentComposer.tsx';
+import { App } from './App.tsx';
 import {
   banner,
   handoffLine,
@@ -19,8 +15,11 @@ import {
   successLine,
   userPrompt,
 } from './demo/claudeCodeFrames.ts';
+import { DemoStage } from './demo/DemoStage.tsx';
 import { dumpLines, streamLines } from './demo/terminalScript.ts';
 import type { TerminalHandle } from './demo/TerminalWindow.tsx';
+import { submitBarTestIds } from './SubmitBar.tsx';
+import { withAppContext } from './testHelpers/appContextDecorator.tsx';
 
 const meta = {
   title: 'Plan/App',
@@ -369,14 +368,15 @@ export const FullDemo: Story = {
   },
 };
 
-async function waitForTerminal(timeoutMs = 5000): Promise<TerminalHandle> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    const term = window.__demoTerminal;
-    if (term) return term;
-    await sleep(50);
-  }
-  throw new Error('Demo terminal handle did not register on window within timeout');
+function waitForTerminal(): Promise<TerminalHandle> {
+  return waitFor(
+    () => {
+      const term = window.__demoTerminal;
+      if (!term) throw new Error('Demo terminal handle did not register on window');
+      return term;
+    },
+    { timeout: 5000 },
+  );
 }
 
 function sleep(ms: number): Promise<void> {
@@ -447,24 +447,25 @@ function installFakeCursor() {
   };
 }
 
-async function waitForCodeToken(needle: string, timeoutMs = 5000): Promise<HTMLElement> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    const codeBlocks = document.querySelectorAll<HTMLElement>('pre code.hljs');
-    for (const block of codeBlocks) {
-      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-      let node = walker.nextNode();
-      while (node) {
-        if (node.textContent?.includes(needle)) {
-          const parent = node.parentElement;
-          if (parent) return parent;
+function waitForCodeToken(needle: string): Promise<HTMLElement> {
+  return waitFor(
+    () => {
+      const codeBlocks = document.querySelectorAll<HTMLElement>('pre code.hljs');
+      for (const block of codeBlocks) {
+        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+        let node = walker.nextNode();
+        while (node) {
+          if (node.textContent?.includes(needle)) {
+            const parent = node.parentElement;
+            if (parent) return parent;
+          }
+          node = walker.nextNode();
         }
-        node = walker.nextNode();
       }
-    }
-    await sleep(100);
-  }
-  throw new Error(`Could not find code token containing "${needle}"`);
+      throw new Error(`Could not find code token containing "${needle}"`);
+    },
+    { timeout: 5000, interval: 100 },
+  );
 }
 
 function selectTextNode(parent: HTMLElement, needle: string) {

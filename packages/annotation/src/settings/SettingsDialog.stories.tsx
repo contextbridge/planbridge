@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { screen, userEvent } from 'storybook/test';
 import { claudeCodeSectionTestIds } from './ClaudeCodeSection.tsx';
 import { SettingsDialog, settingsDialogTestIds } from './SettingsDialog.tsx';
 import { StatefulSettingsDialog } from './StatefulSettingsDialog.tsx';

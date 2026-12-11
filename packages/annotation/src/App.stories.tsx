@@ -1,9 +1,8 @@
 import type { AnnotationEntrypoint } from '@contextbridge/shared/annotationSchema';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { withAppContext } from './testHelpers/appContextDecorator.tsx';
-import { App } from './App.tsx';
-import type { AppProps } from './App.tsx';
+import { App, type AppProps } from './App.tsx';
 import { samplePlan } from './demo/samplePlans.ts';
+import { withAppContext } from './testHelpers/appContextDecorator.tsx';
 
 type StoryArgs = AppProps & { source?: AnnotationEntrypoint };
 
