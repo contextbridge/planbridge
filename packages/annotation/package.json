@@ -48,6 +48,7 @@
     "babel-plugin-react-compiler": "catalog:",
     "fishery": "catalog:",
     "playwright": "catalog:",
+    "storybook": "catalog:",
     "tailwindcss": "catalog:",
     "vite": "catalog:",
     "vite-plugin-singlefile": "catalog:",

@@ -3,6 +3,7 @@ import { defineConfig } from 'eslint/config';
 import astro from 'eslint-plugin-astro';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
+import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -110,7 +111,6 @@ export default defineConfig(
       'packages/*/node_modules/**',
       'packages/*/.astro/**',
       'packages/*/storybook-static/**',
-      '**/*.stories.{ts,tsx}',
     ],
   },
   {
@@ -193,4 +193,5 @@ export default defineConfig(
       'no-restricted-syntax': ['error', ...dateRestrictedSelectors, rawImgRestrictedSelector],
     },
   },
+  storybook.configs['flat/recommended'],
 );
